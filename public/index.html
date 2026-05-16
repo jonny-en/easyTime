@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>easyTime</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>easy<span>Time</span></h1>
+  <span id="author">by Jonas Englich</span>
+  <button id="recordsBtn">⚙ Records</button>
+  <button id="manageBtn">⚙ Projects</button>
+</header>
+
+<main>
+  <p id="noProjects" style="display:none">No projects yet — click ⚙ Manage to add one.</p>
+  <div id="buttons"></div>
+</main>
+
+<section id="summarySection">
+  <div id="summaryHeader">
+    <h2>Summary</h2>
+    <div id="timeFormatToggle" title="Switch time format">
+      <span class="fmt-opt active" data-fmt="hm">1h 30m</span>
+      <span class="fmt-opt" data-fmt="dec">1.50h</span>
+    </div>
+    <button id="entriesToggle" style="display:none">&#9776; Entries</button>
+    <span id="headerTotal"></span>
+  </div>
+  <p id="summaryEmpty" style="display:none">No sessions recorded for this day.</p>
+  <div id="totalsSection"></div>
+  <div id="dateNav">
+    <button id="datePrev" title="Previous recorded day">‹</button>
+    <span id="dateLabel"></span>
+    <button id="dateNext" title="Next recorded day">›</button>
+    <div id="calPopup">
+      <div id="calHeader">
+        <button id="calPrevMonth">‹</button>
+        <span id="calMonthLabel"></span>
+        <button id="calNextMonth">›</button>
+      </div>
+      <div id="calWeekdays">
+        <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+      </div>
+      <div id="calGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Entries modal -->
+<div id="modalOverlay">
+  <div id="modal">
+    <div id="modalHeader">
+      <h2>Entries</h2>
+      <button id="modalClose">✕</button>
+    </div>
+    <div class="modal-scroll">
+      <table id="sessionTable">
+        <thead>
+          <tr>
+            <th data-col="project">Project</th>
+            <th data-col="start">Start</th>
+            <th data-col="end">End</th>
+            <th data-col="duration">Duration</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="sessionBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Manage records modal -->
+<div id="recordsOverlay">
+  <div id="recordsModal">
+    <div id="recordsHeader">
+      <h2>Records</h2>
+      <button id="recordsClose">✕</button>
+    </div>
+    <div id="recordsList"></div>
+    <div class="danger-zone">
+      <span>Danger zone</span>
+      <button id="deleteAllRecordsBtn">Delete all records</button>
+    </div>
+  </div>
+</div>
+
+<!-- Manage projects modal -->
+<div id="manageOverlay">
+  <div id="manageModal">
+    <div id="manageHeader">
+      <h2>Projects</h2>
+      <button id="manageClose">✕</button>
+    </div>
+    <form id="manageAddForm">
+      <input type="text" id="manageProjectName" placeholder="New project name…" maxlength="40" autocomplete="off" />
+      <button type="submit">Add</button>
+    </form>
+    <div id="manageList"></div>
+    <div class="danger-zone">
+      <span>Danger zone</span>
+      <button id="deleteAllProjectsBtn">Delete all projects</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm delete modal -->
+<div id="confirmOverlay">
+  <div id="confirmModal">
+    <div id="confirmTitle">Delete project?</div>
+    <p id="confirmDesc"></p>
+    <div id="confirmActions">
+      <button id="confirmCancel">Cancel</button>
+      <button id="confirmOk">Delete permanently</button>
+    </div>
+  </div>
+</div>
+
+<!-- Duplicate project modal -->
+<div id="dupOverlay">
+  <div id="dupModal">
+    <div id="dupHeader">
+      <h2>Project already exists</h2>
+      <button id="dupClose">✕</button>
+    </div>
+    <p id="dupIntro"></p>
+    <div id="dupList"></div>
+    <div id="dupActions">
+      <button id="dupCreateNew">Create as new project</button>
+    </div>
+  </div>
+</div>
+
+<!-- Custom HSV color picker (shared singleton) -->
+<div id="colorPicker">
+  <div id="pickerSV"><div id="pickerCross"></div></div>
+  <div id="pickerHue"><div id="pickerHueThumb"></div></div>
+  <div id="pickerPreview"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

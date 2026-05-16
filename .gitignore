@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Local data (your personal time tracking data — not for sharing)
+data/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Env files (just in case)
+.env
+.env.*
