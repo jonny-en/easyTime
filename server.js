@@ -148,6 +148,16 @@ app.get('/api/sessions', (req, res) => {
   res.json(readJson(sessionsFile(date), []));
 });
 
+app.post('/api/sessions', (req, res) => {
+  const { date, projectId, projectName, start, end } = req.body;
+  if (!date || !projectId || !start || !end) return res.status(400).json({ error: 'Missing fields' });
+  const sessions = readJson(sessionsFile(date), []);
+  const session = { id: uuidv4(), projectId, projectName, start, end };
+  sessions.push(session);
+  writeJson(sessionsFile(date), sessions);
+  res.status(201).json(session);
+});
+
 app.patch('/api/sessions/:id', (req, res) => {
   const date = req.query.date || localDateStr();
   const sessions = readJson(sessionsFile(date), []);

@@ -27,6 +27,7 @@
       <span class="fmt-opt active" data-fmt="hm">1h 30m</span>
       <span class="fmt-opt" data-fmt="dec">1.50h</span>
     </div>
+    <button id="addEntryBtn">+ Add</button>
     <button id="entriesToggle" style="display:none">&#9776; Entries</button>
     <span id="headerTotal"></span>
   </div>
@@ -49,6 +50,37 @@
     </div>
   </div>
 </section>
+
+<!-- Add entry modal -->
+<div id="addEntryOverlay">
+  <div id="addEntryModal">
+    <div id="addEntryHeader">
+      <h2>Add Entry</h2>
+      <button id="addEntryClose">✕</button>
+    </div>
+    <form id="addEntryForm">
+      <div class="ae-field">
+        <label for="aeProject">Project</label>
+        <select id="aeProject"></select>
+      </div>
+      <div class="ae-field">
+        <label for="aeDate">Date</label>
+        <input type="date" id="aeDate" />
+      </div>
+      <div class="ae-row">
+        <div class="ae-field">
+          <label for="aeStart">Start</label>
+          <input type="time" id="aeStart" step="1" />
+        </div>
+        <div class="ae-field">
+          <label for="aeEnd">End</label>
+          <input type="time" id="aeEnd" step="1" />
+        </div>
+      </div>
+      <button type="submit" id="aeSubmit">Add Entry</button>
+    </form>
+  </div>
+</div>
 
 <!-- Entries modal -->
 <div id="modalOverlay">

@@ -462,7 +462,7 @@ document.getElementById('dupCreateNew').addEventListener('click', async () => {
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { closeConfirm(); closeDupModal(); closeManageModal(); closeRecordsModal(); closeModal(); }
+  if (e.key === 'Escape') { closeConfirm(); closeDupModal(); closeManageModal(); closeRecordsModal(); closeAddEntryModal(); closeModal(); }
 });
 
 function activeProjects() {
@@ -665,9 +665,14 @@ function tickTimers() {
 }
 
 // ── Date navigation ──
+function nextDest(from) {
+  // Next recorded date, or today if we're before it and today isn't recorded
+  return recordedDates.find(d => d > from) || (from < todayStr() ? todayStr() : null);
+}
+
 function setDatePicker(date) {
   const prev = recordedDates.filter(d => d < date).at(-1);
-  const next = recordedDates.find(d => d > date);
+  const next = nextDest(date);
   document.getElementById('datePrev').disabled = !prev;
   document.getElementById('dateNext').disabled = !next;
   const [y, m, d] = date.split('-').map(Number);
@@ -681,7 +686,7 @@ document.getElementById('datePrev').addEventListener('click', () => {
 });
 
 document.getElementById('dateNext').addEventListener('click', () => {
-  const next = recordedDates.find(d => d > summaryDate);
+  const next = nextDest(summaryDate);
   if (next) changeDate(next);
 });
 
@@ -795,6 +800,71 @@ document.getElementById('timeFormatToggle').addEventListener('click', (e) => {
   decimalMode = opt.dataset.fmt === 'dec';
   document.querySelectorAll('.fmt-opt').forEach(o => o.classList.toggle('active', o.dataset.fmt === (decimalMode ? 'dec' : 'hm')));
   renderSummary();
+});
+
+// ── Add entry modal ──
+function openAddEntryModal() {
+  // Populate project dropdown
+  const sel = document.getElementById('aeProject');
+  sel.innerHTML = '';
+  activeProjects().forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p.id;
+    opt.textContent = p.name;
+    sel.appendChild(opt);
+  });
+
+  // Default date to current summary date
+  document.getElementById('aeDate').value = summaryDate;
+  document.getElementById('aeStart').value = '';
+  document.getElementById('aeEnd').value = '';
+
+  document.getElementById('addEntryOverlay').classList.add('open');
+  document.getElementById('aeStart').focus();
+}
+
+function closeAddEntryModal() {
+  document.getElementById('addEntryOverlay').classList.remove('open');
+}
+
+document.getElementById('addEntryBtn').addEventListener('click', openAddEntryModal);
+document.getElementById('addEntryClose').addEventListener('click', closeAddEntryModal);
+document.getElementById('addEntryOverlay').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('addEntryOverlay')) closeAddEntryModal();
+});
+
+document.getElementById('addEntryForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const projectId = document.getElementById('aeProject').value;
+  const project = projects.find(p => p.id === projectId);
+  const date = document.getElementById('aeDate').value;
+  const startTime = document.getElementById('aeStart').value;
+  const endTime = document.getElementById('aeEnd').value;
+
+  if (!project || !date || !startTime || !endTime) return;
+
+  const [sy, sm, sd] = date.split('-').map(Number);
+  const [sh, smin, ssec = 0] = startTime.split(':').map(Number);
+  const [eh, emin, esec = 0] = endTime.split(':').map(Number);
+  const start = new Date(sy, sm - 1, sd, sh, smin, ssec).toISOString();
+  const end   = new Date(sy, sm - 1, sd, eh, emin, esec).toISOString();
+
+  if (new Date(end) <= new Date(start)) {
+    document.getElementById('aeEnd').setCustomValidity('End must be after start');
+    document.getElementById('aeEnd').reportValidity();
+    return;
+  }
+  document.getElementById('aeEnd').setCustomValidity('');
+
+  await api('POST', '/api/sessions', { date, projectId: project.id, projectName: project.name, start, end });
+
+  await loadDates();
+  if (summaryDate === date) {
+    await loadSessions(date);
+    renderSummary();
+  }
+  setDatePicker(summaryDate);
+  closeAddEntryModal();
 });
 
 // ── Entries modal ──

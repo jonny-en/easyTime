@@ -549,6 +549,133 @@ main {
   background: var(--border);
 }
 
+/* ── Add entry button ── */
+#addEntryBtn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 0 14px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+}
+#addEntryBtn:hover { border-color: var(--green); color: var(--green); }
+
+/* ── Add entry modal ── */
+#addEntryOverlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+#addEntryOverlay.open { display: flex; }
+
+#addEntryModal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: min(400px, 92vw);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#addEntryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  flex-shrink: 0;
+}
+
+#addEntryHeader h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+#addEntryHeader button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: all 0.12s;
+}
+#addEntryHeader button:hover { background: rgba(239,68,68,0.15); color: var(--red); }
+
+#addEntryForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 22px 22px;
+}
+
+.ae-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ae-field label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ae-field select,
+.ae-field input[type="date"],
+.ae-field input[type="time"] {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.9rem;
+  padding: 9px 12px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s;
+  font-family: inherit;
+}
+.ae-field select:focus,
+.ae-field input:focus { border-color: var(--green); }
+
+.ae-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+#aeSubmit {
+  background: var(--green-dim);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  padding: 11px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  margin-top: 4px;
+}
+#aeSubmit:hover { opacity: 0.85; }
+
 /* ── Entries button ── */
 #entriesToggle {
   background: none;
